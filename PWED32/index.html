@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuxtepec TecNM | Home</title>
+<!-- Bootstrap 5 (CDN) y fuente -->
+<link href="bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="mystyle.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<!-- Mis estilos -->
+<style>
+  :root { --guinda:#611232; --azul:#1B396A; --gris:#f3f3f3; }
+  body { font-family:'Montserrat',sans-serif; color:#222; background:#fff; }
+  body.alto { background:#000; color:#fff; }
+  body.alto .bg-light, body.alto .card, body.alto .bg-white { background:#111 !important; color:#fff !important; }
+  body.alto a { color:#ff0; }
+
+  /* Barra gob.mx */
+  .barra-gob { background:var(--guinda); height:80px; }
+  .barra-gob a { color:#fff; text-decoration:none; margin-left:1.5rem; font-weight:300; }
+  .barra-gob .logo { font-family:Georgia,serif; color:#fff; line-height:1; font-size:1.6rem; }
+
+  /* Encabezado */
+  .logo-edu { font-family:Georgia,serif; color:var(--guinda); font-size:2rem; font-weight:700; }
+  .logo-tec { color:var(--azul); font-weight:700; font-size:.8rem; letter-spacing:.5px; }
+  .ic { width:34px; height:34px; border-radius:50%; background:var(--azul); color:#fff;
+        display:inline-flex; align-items:center; justify-content:center; font-size:.9rem;
+        text-decoration:none; border:0; }
+  .acc { color:var(--azul); font-size:1.1rem; background:none; border:0; }
+
+  /* Menús fijos al hacer scroll */
+  .menus { position:sticky; top:0; z-index:1030; }
+  .menu-azul { background:var(--azul); }
+  .menu-azul .nav-link { color:#fff; font-weight:600; }
+  .menu-azul .nav-link:hover { color:#cfd8ea; }
+
+  /* Slider */
+  .slide { height:60vh; min-height:320px; display:flex; flex-direction:column; justify-content:center;
+           padding:0 8%; color:#fff; }
+  .slide h2 { font-weight:700; font-size:clamp(1.8rem,4vw,3.2rem); max-width:16ch; }
+  .slide p { font-size:clamp(1.1rem,2.2vw,1.8rem); font-weight:300; }
+
+  /* Secciones */
+  .titulo { font-weight:300; font-size:2.6rem; text-align:center; color:var(--azul); }
+  .noticia .foto { height:150px; display:flex; align-items:center; justify-content:center;
+                   font-size:3rem; color:#fff; }
+  .leer { color:var(--azul); font-weight:600; font-size:.85rem; text-decoration:none; cursor:pointer; }
+  .anexo-item { background:#fff; border:1px solid #ddd; border-radius:8px; height:90px;
+                display:flex; align-items:center; justify-content:center; text-align:center;
+                padding:.5rem; font-size:.8rem; font-weight:600; color:var(--azul); text-decoration:none; }
+  .sitio { width:15%; min-width:110px; height:60px; border:1px solid #ddd; border-radius:6px;
+           display:inline-flex; align-items:center; justify-content:center; margin:.4rem;
+           font-weight:700; color:var(--azul); text-decoration:none; }
+  footer { background:var(--azul); color:#fff; }
+  footer a { color:#fff; }
+
+  /* Widget flotante de vacantes */
+  #vacantes { position:fixed; right:20px; bottom:20px; width:340px; max-width:90vw; z-index:1040;
+              background:#fff; border-radius:8px; box-shadow:0 4px 20px rgba(0,0,0,.3); padding:1rem; }
+  #vacantes .btn { background:#ff0a78; color:#fff; font-size:.75rem; letter-spacing:1px; }
+  @media (max-width:700px) { .barra-gob { height:57px; } }
+</style>
+</head>
+<body>
+
+<!-- ===== 1. BARRA GOB.MX ===== -->
+<div class="barra-gob d-flex align-items-center justify-content-between px-4 px-md-5">
+  <span class="logo">Gobierno de<br><b>México</b></span>
+  <div><a href="https://www.gob.mx/tramites" target="_blank">Trámites</a><a href="https://www.gob.mx/gobierno" target="_blank">Gobierno</a></div>
+</div>
+
+<!-- ===== 2. ENCABEZADO CON LOGOS Y ACCESIBILIDAD ===== -->
+<header class="container-fluid py-3 px-4 px-md-5">
+  <div class="row align-items-center">
+    <div class="col-md-7 d-flex align-items-center gap-3">
+      <span class="logo-edu">Educación</span>
+      <span class="border-start ps-3 logo-tec">TECNOLÓGICO<br>NACIONAL DE MÉXICO</span>
+    </div>
+    <div class="col-md-5 text-md-end mt-3 mt-md-0">
+      <a class="ic" href="https://teams.microsoft.com" target="_blank" title="Microsoft Teams">T</a>
+      <a class="ic" href="https://login.microsoftonline.com/?whr=tecnm.mx" target="_blank" title="Correo Institucional">✉</a>
+      <a class="ic" href="#" title="Calendario Académico">📅</a>
+      <span class="ms-2" title="Idiomas">🇨🇳 🇺🇸 🇫🇷 🇲🇽</span>
+      <button class="acc" id="btnContraste" title="Contraste">◐</button>
+      <button class="acc" id="btnMas" title="Aumentar letra">A+</button>
+      <button class="acc" id="btnMenos" title="Disminuir letra">A-</button>
+      <button class="acc" id="btnReset" title="Restablecer tamaño">A</button>
+    </div>
+  </div>
+</header>
+
+<div class="menus">
+  <!-- ===== 3. MENÚ BLANCO ===== -->
+  <nav class="navbar navbar-expand-xl bg-white border-bottom py-1">
+    <div class="container-fluid px-4">
+      <input class="form-control form-control-sm w-auto" type="search" placeholder="Buscar" aria-label="Buscar">
+      <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#menuBlanco">☰ Menú</button>
+      <div class="collapse navbar-collapse" id="menuBlanco">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Alumnos</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Servicio Social</a></li>
+              <li><a class="dropdown-item" href="#">Titulación</a></li>
+              <li><a class="dropdown-item" href="#">Título y Cédula</a></li>
+              <li><a class="dropdown-item" href="#">Seguro a Estudiantes</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Académicos</a>
+            <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">Calendario de Actividades</a></li></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Egresados</a>
+            <ul class="dropdown-menu"><li><a class="dropdown-item" href="https://egresadosmca.tuxtepec.tecnm.mx/register" target="_blank">Egresados y Empleadores MCA</a></li></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Protección de Datos Personales</a>
+            <ul class="dropdown-menu">
+              <li><h6 class="dropdown-header">Aviso de Privacidad</h6></li>
+              <li><a class="dropdown-item" href="#">Simplificado</a></li>
+              <li><a class="dropdown-item" href="#">Integral</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="https://www.tecnm.mx/?vista=Proteccion_Datos_Personales" target="_blank">Infografía</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#">Transparencia TecNM</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== 4. MENÚ AZUL ===== -->
+  <nav class="navbar navbar-expand-xl navbar-dark menu-azul py-0">
+    <div class="container-fluid px-4">
+      <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#menuAzul">☰ Menú Principal</button>
+      <div class="collapse navbar-collapse justify-content-center" id="menuAzul">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#">🏠</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Conócenos</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Misión y Visión</a></li>
+              <li><a class="dropdown-item" href="#">Nuestra Historia</a></li>
+              <li><a class="dropdown-item" href="#">Organigrama</a></li>
+              <li><a class="dropdown-item" href="#">Repositorio</a></li>
+              <li><a class="dropdown-item" href="#">Preguntas Frecuentes</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#">Admisión</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Carreras</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Licenciaturas</a></li>
+              <li><a class="dropdown-item" href="#">Especialidades</a></li>
+              <li><a class="dropdown-item" href="#">Maestría en Administración</a></li>
+              <li><a class="dropdown-item" href="#">Maestría en C. en Alimentos</a></li>
+              <li><a class="dropdown-item" href="#">Maestría en Economía Social y Solidaria</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Investigación</a>
+            <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">Publicaciones</a></li></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">SGC</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Presentación SGC</a></li>
+              <li><a class="dropdown-item" href="https://sgc.tuxtepec.tecnm.mx/" target="_blank">Buzón de Quejas</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Reglamentos</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Laboratorio de Cómputo</a></li>
+              <li><a class="dropdown-item" href="#">Lineamientos Académico-Administrativos</a></li>
+              <li><a class="dropdown-item" href="#">Reglamento de Estudiantes del TecNM</a></li>
+              <li><a class="dropdown-item" href="#">Manual de Organización</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://portal.office.com/" target="_blank">E-Mail</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://moodle.ittux.edu.mx/" target="_blank">Moodle</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://elibro.net/es/lc/tuxtepec/login_usuario/" target="_blank">E-Libro</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.tecnm.mx/?vista=Certificacion" target="_blank">Certificación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Pago En Línea</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- ===== 5. SLIDER (Carousel de Bootstrap) ===== -->
+<div id="slider" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
+  <div class="carousel-indicators">
+    <button data-bs-target="#slider" data-bs-slide-to="0" class="active"></button>
+    <button data-bs-target="#slider" data-bs-slide-to="1"></button>
+    <button data-bs-target="#slider" data-bs-slide-to="2"></button>
+    <button data-bs-target="#slider" data-bs-slide-to="3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active"><div class="slide" style="background:linear-gradient(90deg,#12005c 45%,#2b6e5e)">
+      <h2>Ceremonia de Entrega de Certificados</h2><p>2 y 3 de Septiembre<br>14 Hrs. Sala de Usos Múltiples</p></div></div>
+    <div class="carousel-item"><div class="slide" style="background:linear-gradient(90deg,#1B396A,#4a8fb8)">
+      <h2>Bienestar Psicosocial</h2><p>Cuidamos a toda la comunidad TecNM Tuxtepec</p></div></div>
+    <div class="carousel-item"><div class="slide" style="background:linear-gradient(90deg,#611232,#b5456f)">
+      <h2>Convocatoria de Posgrado</h2><p>Maestría en Ciencias de los Alimentos</p></div></div>
+    <div class="carousel-item"><div class="slide" style="background:linear-gradient(90deg,#0b4f3c,#6cb56c)">
+      <h2>Semestre Agosto–Diciembre 2026</h2><p>Inicio de clases en modalidad escolarizada-sabatina</p></div></div>
+  </div>
+  <button class="carousel-control-prev" data-bs-target="#slider" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+  <button class="carousel-control-next" data-bs-target="#slider" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+</div>
+
+<!-- ===== 6. COMUNICACIÓN (tarjetas + modal) ===== -->
+<section class="container bg-light py-4 mt-4">
+  <h2 class="titulo mb-4">Comunicación</h2>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3" id="noticias"></div>
+</section>
+
+<div class="modal fade" id="modalNoticia" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="mTitulo" style="color:var(--azul)"></h5>
+      <button class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><p><strong id="mFecha"></strong></p><p id="mTexto"></p></div>
+  </div></div>
+</div>
+
+<!-- ===== 7. SÍGUENOS ===== -->
+<section class="container bg-light py-4 mt-3 text-center">
+  <h2 class="titulo mb-3">Síguenos</h2>
+  <div class="d-flex flex-wrap justify-content-center gap-3">
+    <iframe width="350" height="525" src="https://www.youtube.com/embed/1fysHX-IgHo" allowfullscreen style="border:0"></iframe>
+    <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FSomosTecNM%2F&tabs=timeline&width=350&height=525" width="350" height="525" style="border:0;overflow:hidden" scrolling="no"></iframe>
+  </div>
+</section>
+
+<!-- Anexos -->
+<section class="container bg-light py-3">
+  <div class="row row-cols-2 row-cols-md-4 g-3" id="anexos"></div>
+</section>
+
+<!-- ===== 8. SITIOS DE INTERÉS ===== -->
+<section class="container bg-light py-3 text-center mb-4">
+  <h2 class="titulo mb-3">Sitios de Interés</h2>
+  <a class="sitio" href="https://www.conacyt.gob.mx/" target="_blank">CONACYT</a>
+  <a class="sitio" href="https://www.conricyt.mx/" target="_blank">CONRICYT</a>
+  <a class="sitio" href="http://www.ifai.org.mx/" target="_blank">INAI</a>
+  <a class="sitio" href="#">PNT</a>
+  <a class="sitio" href="#">Contraloría</a>
+  <a class="sitio" href="#">Igualdad</a>
+</section>
+
+<!-- ===== 9. FOOTER ===== -->
+<footer class="p-4">
+  <div class="container-fluid"><div class="row g-4">
+    <div class="col-lg-3">
+      <h5 class="fw-bold">Dirección</h5>
+      <p>Calzada Dr. Víctor Bravo Ahuja Num. 561, Col. Predio el Paraíso, C.P. 68350, San Juan Bautista Tuxtepec, Oaxaca</p>
+      <h5 class="fw-bold mt-4">Contacto</h5>
+      <p class="mb-1">Email: cyd_tuxtepec@tecnm.mx</p>
+      <p>Conmutador: 2878756191, 28752170, 2878751880 o 2878751044 Ext. 114</p>
+    </div>
+    <div class="col-lg-3">
+      <h5 class="fw-bold">Enlaces</h5>
+      <p><a href="http://portaltransparencia.gob.mx" target="_blank">Portal de Obligaciones de Transparencia</a><br>
+         <a href="http://inicio.ifai.org.mx" target="_blank">INAI</a><br>
+         <a href="mailto:cyd_tuxtepec@tecnm.mx">Buzón de Sugerencias</a></p>
+      <h5 class="fw-bold">Número de visitas</h5>
+    </div>
+    <div class="col-lg-6">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15170.139631747701!2d-96.1542564807017!3d18.09307316493281!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85c3e686c7470de1%3A0x690a6c537368e656!2sTecNM%20-%20Campus%20Tuxtepec!5e0!3m2!1ses-419!2smx" width="100%" height="350" style="border:0" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="col-12 text-center"><a href="#">Aviso de Privacidad</a><br>Última actualización: 24/09/2026</div>
+  </div></div>
+</footer>
+
+<!-- Widget flotante "Ingresa al mundo laboral" -->
+<div id="vacantes">
+  <button class="btn-close float-end" onclick="this.parentElement.remove()" aria-label="Cerrar"></button>
+  <h6 class="fw-bold">🎯 ¡Ingresa al mundo laboral!</h6>
+  <p class="small mb-2">Vacantes para becarios, prácticas, recién egresados y más</p>
+  <a class="btn w-100" href="https://www.occ.com.mx" target="_blank">VER VACANTES</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // --- Noticias (datos -> tarjetas) ---
+  const noticias = [
+    ["Fechas para recepción de documentos del certificado","25 de agosto de 2026","El Departamento de Servicios Escolares publicó las fechas y el horario de recepción de documentos para elaborar el certificado, de 10:00 a 15:00 h en la Sala de Usos Múltiples.","🎓","#1B396A"],
+    ["Firma de vinculación con el Museo de Antropología de Xalapa","27 de agosto de 2026","El Tec de Tuxtepec y el museo acordaron llevar el proyecto Histor-IA, que usa inteligencia artificial y hologramas 3D, a las salas de exhibición.","🏛️","#611232"],
+    ["Convocatoria abierta para docentes e investigadores","7 de agosto de 2026","Se invita a participar en la Colección Editorial Biblioteca de la Educación Superior 2026, impulsada por el TecNM y la ANUIES.","📚","#0b4f3c"],
+    ["Jornada Nacional de Reforestación 2026","9 de agosto de 2026","La comunidad plantó ejemplares en el Puente San Bartolo, junto al vivero, como parte de la segunda etapa de la campaña.","🌱","#2b6e5e"],
+    ["Calenda por el 1er aniversario de la Extensión Loma Bonita","12 de agosto de 2026","Estudiantes y docentes recorrieron las calles de Loma Bonita para celebrar un año de la extensión, que duplicó su matrícula.","🎉","#b5456f"],
+    ["Certificado digital para egresados","12 de agosto de 2026","Quienes necesiten su certificado en formato digital pueden solicitarlo por correo indicando nombre, carrera y número de control.","📧","#4a8fb8"],
+    ["Regresamos a nuestra casa","16 de agosto de 2026","Los trámites que se hacían en el Salón El Patio vuelven a atenderse en la Sala de Usos Múltiples, de 9:00 a 16:00 h.","🏫","#12005c"],
+    ["Inicio presencial de la modalidad escolarizada-sabatina","22 de agosto de 2026","Los estudiantes fueron recibidos con una valla de bienvenida al iniciar las clases presenciales del semestre agosto–diciembre.","👏","#1B396A"]
+  ];
+  const cont = document.getElementById('noticias');
+  noticias.forEach((n, i) => {
+    cont.insertAdjacentHTML('beforeend', `
+      <div class="col"><div class="card noticia h-100 border-0">
+        <div class="foto" style="background:${n[4]}">${n[3]}</div>
+        <div class="card-body"><h6>${n[0]}</h6></div>
+        <div class="card-footer bg-white border-0"><a class="leer" data-i="${i}">LEER MÁS</a></div>
+      </div></div>`);
+  });
+  const modal = new bootstrap.Modal('#modalNoticia');
+  cont.addEventListener('click', e => {
+    const i = e.target.dataset.i;
+    if (i === undefined) return;
+    mTitulo.textContent = noticias[i][0];
+    mFecha.textContent = 'Tuxtepec, Oax., ' + noticias[i][1];
+    mTexto.textContent = noticias[i][2];
+    modal.show();
+  });
+
+  // --- Anexos ---
+  ["Pronunciamiento Cero Tolerancia","Protocolo de Prevención","Código de Ética","Código de Conducta del TecNM",
+   "Estrategias de Austeridad","Convocatoria del Seguro","Comité de Ética","Decreto de Creación"]
+   .forEach(t => anexos.insertAdjacentHTML('beforeend', `<div class="col"><a class="anexo-item" href="#">${t}</a></div>`));
+
+  // --- Accesibilidad: tamaño de letra y contraste ---
+  let tam = 100;
+  const aplicar = () => document.documentElement.style.fontSize = tam + '%';
+  btnMas.onclick = () => { tam = Math.min(tam + 10, 140); aplicar(); };
+  btnMenos.onclick = () => { tam = Math.max(tam - 10, 80); aplicar(); };
+  btnReset.onclick = () => { tam = 100; aplicar(); };
+  btnContraste.onclick = () => document.body.classList.toggle('alto');
+</script>
+</body>
+</html>
